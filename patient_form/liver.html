@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Details</title>
+    <style>
+        /* A4 page container */
+        .a4-page {
+            width: 210mm;
+            min-height: 100mm;
+            padding: 20mm;
+            margin: auto;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            font-family: Arial, sans-serif;
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+
+       @media print {
+    html, body {
+        width: 210mm;
+        height: auto;
+        margin: 0;
+        padding: 0;
+    }
+
+    .a4-page {
+        width: 210mm;
+        padding: 20mm;
+        box-shadow: none;
+    }
+}
+
+
+
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .col {
+            width: 55%;
+        }
+
+       .col-right {
+            width: 48%;
+            margin-left: 60px;
+             /* width: 48%; */
+         position: relative;
+           left: 130px;
+        }
+
+        .underline {
+            border-bottom: 2px solid #000;
+            margin: 10px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table td, th {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .logo {
+            width: 100%;
+            height: auto;
+            margin-top: -80px;
+            margin-bottom: 30px;
+        }
+
+        input, select {
+            border: none;
+            border-bottom: 1px  #f5f0f0;
+            background: transparent;
+            outline: none;
+            font-size: 14px;
+            padding: 2px 4px;
+        }
+
+        .signature-left {
+            margin-left: 150mm;
+            margin-top: 200px;
+        }
+
+        /* Buttons hidden in print */
+        @media print {
+            .print-buttons {
+                display: none;
+            }
+        }
+        .header {
+    height: 140px;  /* reserve space always */
+}
+.row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.row select,
+.row input {
+    flex: 1; /* Makes both fields stay on same line */
+}
+.line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    margin-top: 10px;
+
+}
+
+.line select,
+.line input {
+    flex: 1;
+}
+
+    
+
+.age-gender {
+    display: flex;
+    align-items: center;
+    gap: 4px; /* control spacing manually */
+}
+
+.age-input {
+    width: 35px;  /* reduce width so slash comes close */
+}
+
+.slash {
+    margin: 0 -2px; /* pull slash closer if needed */
+    font-weight: bold;
+}
+
+.gender-select {
+    margin-left: 0;
+}
+@media print {
+    table {
+        border-collapse: collapse !important;
+    }
+
+    table, 
+    table th, 
+    table td {
+        border: 2px solid #000 !important;  /* solid black */
+    }
+
+    table th {
+        font-weight: bold;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="a4-page">
+
+    <!-- Header with Logo -->
+<div class="header" id="headerBlock">
+        <img src="logo.jpg" alt="Medical Logo" class="logo" id="logoImage">
+    </div>
+
+    <!-- Patient Details -->
+  <div class="row">
+        <div class="col">
+           <div class="line">
+         <b>Title / Name:</b>
+
+    <select id="custom_title" >
+         <option></option>
+        <option>Mr.</option>
+        <option>Mrs.</option>
+        <option>Miss.</option>
+        <option>Master.</option>
+
+    </select>
+    <input type="text" placeholder="Enter Name">
+</div>
+
+ <div class="line">
+    <b>Age / Gender:</b>
+
+<div class="age-gender">
+    <input type="number" placeholder=" Age" class="age-input">
+    <span class="slash">/</span>
+    <select id="custom_gender" class="gender-select">
+        <option></option>
+        <option>Male</option>
+        <option>Female</option>
+    </select>
+</div>
+
+</div>
+
+
+
+<p><b>Contact:</b>
+    <input type="text" placeholder="Enter Contact">
+</p>
+
+        </div>
+
+        <div class="col-right">
+            
+
+            <p><b>Ref.Dr.:</b>
+                <input type="text" placeholder="Enter Doctor name">
+            </p>
+
+            <p><b>City:</b>
+                <input type="text" placeholder="Enter City">
+            </p>
+           <p>
+  <b>Date:</b>
+  <input type="date" id="date">
+</p>
+
+<script>
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById("date").value = today;
+</script>
+        </div>
+    </div>
+
+    <div class="underline" style="margin-bottom:80px;"></div>
+    <h3 style="text-align:center;"><b>LIVER FUNCTION TEST</b></h3>
+
+    <table border="1" style="text-align:center;">
+        <tr>
+            <th>INVESTIGATION</th>
+            <th>RESULT</th>
+            <th>UNITS</th>
+            <th>REFERENCE RANGE</th>
+        </tr>
+
+        <tr>
+            <td><b>BILIRUBIN  TOTAL </b></td>
+            <td><input type="text" class="result-field" placeholder="Enter Result" style="text-align:center;"></td>
+            <td><input type="text" value="mg/dL" style="text-align:center;"></td>
+            <td><input type="text" value="0.8 - 1.3 " readonly style="text-align:center;"></td>
+        </tr>
+
+        <tr>
+            <td><b>BLIRUBIN DIRECT  </b></td>
+            <td><input type="text" class="result-field" placeholder="Enter Result" style="text-align:center;"></td>
+            <td><input type="text" value="mg/dL" style="text-align:center;"></td>
+            <td><input type="text" value="0 - 0.2 " readonly style="text-align:center;"></td>
+        </tr>
+
+        <tr>
+            <td><b>BILIRUBIN INDIRECT </b></td>
+            <td><input type="text" class="result-field" placeholder="Enter Result" style="text-align:center;"></td>
+            <td><input type="text" value="mg/dL" style="text-align:center;"></td>
+            <td><input type="text" value="0 - 0.8 " readonly style="text-align:center;"></td>
+        </tr>
+
+        <tr>
+            <td><b>ALKALINE PHOSPHATASE</b></td>
+            <td><input type="text" class="result-field" placeholder="Enter Result" style="text-align:center;"></td>
+            <td><input type="text" value="U/L" style="text-align:center;"></td>
+            <td><input type="text" value="30 – 140 " readonly style="text-align:center;"></td>
+        </tr>
+         <tr>
+            <td><b>ASPARTATE AMINOTRANSFERASE(SGOT) 
+(MODIFIED IFCC) </b></td>
+            <td><input type="text" class="result-field" placeholder="Enter Result" style="text-align:center;"></td>
+            <td><input type="text" value="U/L" style="text-align:center;"></td>
+            <td><input type="text" value="<40 " readonly style="text-align:center;"></td>
+        </tr>
+         <tr>
+            <td><b>ALANINE TRANSAMINASE(SGPT)</b></td>
+            <td><input type="text" class="result-field" placeholder="Enter Result" style="text-align:center;"></td>
+            <td><input type="text" value="U/L" style="text-align:center;"></td>
+            <td><input type="text" value="<40 " readonly style="text-align:center;"></td>
+        </tr>
+         <tr>
+            <td><b>TOTAL PROTIENS    </b></td>
+            <td><input type="text" class="result-field" placeholder="Enter Result" style="text-align:center;"></td>
+            <td><input type="text" value="g/dl" style="text-align:center;"></td>
+            <td><input type="text" value="6.4 - 8.3 " readonly style="text-align:center;"></td>
+        </tr>
+         <tr>
+            <td><b>ALBUMIN(BROMOCRESOL GREEN)   </b></td>
+            <td><input type="text" class="result-field" placeholder="Enter Result" style="text-align:center;"></td>
+            <td><input type="text" value="gm/dl"style="text-align:center;"></td>
+            <td><input type="text" value="3.5 - 5.0 " readonly style="text-align:center;"></td>
+        </tr>
+         <tr>
+            <td><b>GLOBULIN   </b></td>
+            <td><input type="text" class="result-field" placeholder="Enter Result"style="text-align:center;"></td>
+            <td><input type="text" value="gm/dl" style="text-align:center;"></td>
+            <td><input type="text" value="2.3 - 3.5 " readonly style="text-align:center;"></td>
+        </tr>
+         <tr>
+            <td><b>ALBUMIN/GLOBULIN RATIO </b></td>
+            <td><input type="text" class="result-field" placeholder="Enter Result" style="text-align:center;"></td>
+            <td><input type="text" value="gm/dl" style="text-align:center;"></td>
+            <td><input type="text" value=" 1.2-2.2" readonly style="text-align:center;"></td>
+        </tr>
+    </table>
+
+    <!-- Signature -->
+    <div class="signature-left">
+        <p><b>Lab Technician Signature:</b></p>
+        <div style="width:200px; border-bottom:2px solid #000; height:20px;"></div>
+    </div>
+</div>
+
+<!-- Print Buttons -->
+<div class="print-buttons" style="text-align:center; margin-top:20px;">
+    <button onclick="printWithLogo()" style="padding:8px 16px; background:#007bff; color:white; border:none; border-radius:5px; cursor:pointer;">
+        Print WITH Logo
+    </button>
+
+    <button onclick="printWithoutLogo()" style="padding:8px 16px; background:#6c757d; color:white; border:none; border-radius:5px; cursor:pointer;">
+        Print WITHOUT Logo
+    </button>
+</div>
+
+<script>
+    // Auto select title based on gender
+    // document.getElementById("custom_gender").addEventListener("change", function () {
+    //     const gender = this.value;
+    //     const titleSelect = document.getElementById("custom_title");
+
+    //     if (gender === "Male") {
+    //         titleSelect.value = "Mr.";
+    //     } else if (gender === "Female") {
+    //         titleSelect.value = "Mrs.";
+    //     } else {
+    //         titleSelect.value = "";
+    //     }
+    // });
+
+    // // Result field color logic
+    // document.querySelectorAll('.result-field').forEach(function(input) {
+    //     input.addEventListener('input', function () {
+    //         let value = parseFloat(this.value);
+
+    //         if (!isNaN(value) && value > 8.3) {
+    //             this.style.color = "red";
+    //             this.style.fontWeight = "bold";
+    //         } else {
+    //             this.style.color = "black";
+    //             this.style.fontWeight = "normal";
+    //         }
+    //     });
+    // });
+
+    // Print with logo
+   
+</script>
+<script>
+function printWithLogo() {
+    const logo = document.getElementById("logoImage");
+    const header = document.getElementById("headerBlock");
+
+    logo.style.display = "block";
+    header.style.height = "140px";  // keep space
+       header.style.marginBottom = "50px";  // keep space
+
+    window.print();
+}
+
+function printWithoutLogo() {
+    const logo = document.getElementById("logoImage");
+    const header = document.getElementById("headerBlock");
+
+    logo.style.display = "none";
+    header.style.height = "140px";  // keep space
+    window.print();
+    logo.style.display = "block"; // restore after print
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>18 Buttons</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f4f4f4;
+            padding-top: 40px;
+        }
+
+        /* Search Bar */
+        #searchInput {
+            width: 300px;
+            padding: 12px;
+            margin-bottom: 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .button-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        /* Make anchor behave like block */
+        .button-container a {
+            text-decoration: none;
+        }
+
+        button {
+            width: 200px;        /* Equal width */
+            height: 60px;        /* Equal height */
+            font-size: 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background-color: #3498db;
+            color: white;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Search Bar -->
+    <input type="text" id="searchInput" placeholder="Search test..." onkeyup="searchTests()">
+
+    <div class="button-container" id="buttonContainer">
+        <a href="basic.html"><button>Basic Diabetic Profile</button></a>
+        <a href="bloodreport.html"><button>Blood Report</button></a>
+        <a href="complete.html"><button>Complete Blood Counts</button></a>
+        <a href="dengue.html"><button>Dengue</button></a>
+        <a href="electrolysis.html"><button>Electrolytes</button></a>
+        <a href="Hbalc.html"><button>HbA1c</button></a>
+        <a href="hemoglobin.html"><button>Hemoglobin</button></a>
+        <a href="kidney.html"><button>Kidney</button></a>
+        <a href="Lipid.html"><button>Lipid Profile</button></a>
+        <a href="liver.html"><button>Liver Function Test</button></a>
+        <a href="malaria.html"><button>Malaria</button></a>
+        <a href="pasting.html"><button>Fasting Blood Sugar</button></a>
+        <a href="ppbs.html"><button>FBS,PPBS</button></a>
+        <a href="random.html"><button>Random Blood Sugar</button></a>
+        <a href="serum.html"><button>Serum Proteins</button></a>
+        <a href="thyroid.html"><button>Thyroid</button></a>
+        <a href="urine.html"><button>Complete Urine Analysis</button></a>
+        <a href="widal.html"><button>Widal Test</button></a>
+                <a href="aec.html"><button>AEC</button></a>
+                                <a href="viral.html"><button>Viral Markers</button></a>
+                                                                <a href="Bloodgroup.html"><button>Blood Group</button></a>
+
+
+
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        function searchTests() {
+            let input = document.getElementById("searchInput").value.toLowerCase();
+            let buttons = document.querySelectorAll(".button-container a");
+
+            buttons.forEach(btn => {
+                let text = btn.innerText.toLowerCase();
+                btn.style.display = text.includes(input) ? "block" : "none";
+            });
+        }
+    </script>
+
+</body>
+</html>
